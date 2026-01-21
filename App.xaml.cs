@@ -19,7 +19,7 @@ using Microsoft.Extensions.Logging;
 namespace EmployeeDetails
 {
     /// <summary>
-    /// Interaction logic for App.xaml
+    /// Interaction logic for App.xaml//Just for editing
     /// </summary>
     
     public partial class App : Application
@@ -118,3 +118,4 @@ namespace EmployeeDetails
     }
 
 }
+
