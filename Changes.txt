@@ -1,0 +1,48 @@
+﻿GENERAL:
+
+- appsettings.json wil be replaced with the file stored in the TEC server but you already know that i assume
+- changed nuget versions for Microsoft.EntityFrameworkCore.... to 8.0.23 > these packages need to have the same version to work properly with eachother
+- scaffolding (using the EF Core Power Tools) maybe we can scaffold the db to a seperated class library in the future just to make sure the DB is seperated from the rest of the codes > also this wil make it easyer if we need to acces multiple databases in the future
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+APP.XAML.CS:
+
+- changed the AddDbContext a bit > added MaxBatchSize(100) and UseLazyLoadingProxies()
+  this is to make the performence a bit better and the bulkinsert/update/delete statements
+  MaxBatchSize(100) makes sure that when editing/adding/deleting in bult it wil use less interactions to the sql server since it wil make batches with 100 items and send them to the sql server (without this it wil make batches with 50 items and make more requests)
+  UseLazyLoadingProxies() makes sure that objects fetched from the db are not kept in the memory this makes sure to keep the memory small if we fetch alot of data from the db > this has some conns like if you fetch a db item with relations we need to convert them to a model instantly else it might be posible that we can not itterate over the relations anymore cause the relation has been lost from the memory
+  we can work with this or without depending on the usecase, i would leave it for now and then we can see in future projects if we have issues with it (but we should not have any issues with it since we instantly convert the DB model to a normal c# model like new OMEmployee(employeeModel))
+
+- added some db logging options.LogTo(...) > this logs querys and errors in our console > this can be handy to track the querys made by EF core if there are issues and just for info
+  senitive data wil not be logged in RELEASE mode
+
+  
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+DB SERVICES:
+
+Get methods:
+- added AsNoTracking() on the fetch methods > this makes sure there is no tracking on those objects for the db so the db wil release them faster insted of keeping the object tracked for changes > this is only needed when we just need to display the object(s)
+- changed FindAsync() to FirstOrDefaultAsync() > with this we can use the AsNoTracking()
+
+Add methods:
+- added return parameter (int) when adding a new item to the db this wil return the newly added ID of that item > when the ID is 0 we know that something went whrong adding the item
+
+Update methods:
+- UpdateVehicleAsync > its better to fetch the vehicle by its ID in the method and then update that fetched object insted of updating the object passed from the ViewModel > this way we make sure no unneeded things are updated like the ID > this is done good in the UpdateEmployeeAsync method
+- added return parameter (boolean) > when updating an item we will know if this succeeded or not by the returned boolean
+
+Delete methods:
+- added return parameter (boolean) > when deleting an item we will know if this succeeded or not by the returned boolean
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+DB OBJECTS AND VIEW OBJECTS:
+- added object mapper with some help of GPT > this is a centralized helperclass to convert db objects to view objects like OMEmployee to Employee or reversed (see the ObjectMapper comments for more info and usage examples)
+
+

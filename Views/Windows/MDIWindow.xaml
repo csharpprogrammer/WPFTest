@@ -1,0 +1,46 @@
+﻿<Window x:Class="EmployeeDetails.Views.Windows.MDIWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EmployeeDetails.Views.Windows"
+        mc:Ignorable="d"
+        Title="Employee Management System" 
+        Height="750" 
+        Width="1500"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <StackPanel Background="#2D2D30">
+            <Button Content="Employee"
+                    Height="50"
+                    Margin="10"
+                    Command="{Binding LoadEmployeeCommand}"  />
+
+            <Button Content="Vehicle"
+                    Height="50"
+                    Margin="10"
+                    Command="{Binding LoadVehicleCommand}" />
+        </StackPanel>
+
+        <!-- Content Area with Frame -->
+        <Frame x:Name="MainFrame"
+               Grid.Column="1"
+               NavigationUIVisibility="Hidden"/>
+
+        <!-- Loading Overlay -->
+        <Grid Grid.Column="1" Style="{StaticResource LoadingOverlay}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Loading..." 
+                           FontSize="20" 
+                           Foreground="White" 
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
